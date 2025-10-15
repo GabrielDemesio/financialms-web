@@ -1,94 +1,28 @@
-// Custom Angular Material Theme
+// Custom Angular Material Theme - Simplified for Angular 18+
 @use '@angular/material' as mat;
 
 // Include the common styles for Angular Material
 @include mat.core();
 
-// Define custom color palettes
-$custom-primary: (
-  50: #e8eaf6,
-  100: #c5cbe9,
-  200: #9fa8da,
-  300: #7985cb,
-  400: #5c6bc0,
-  500: #667eea,
-  600: #5e72d5,
-  700: #5465c0,
-  800: #4a59ab,
-  900: #3a4589,
-  A100: #c5cbe9,
-  A200: #9fa8da,
-  A400: #5c6bc0,
-  A700: #5465c0,
-  contrast: (
-    50: rgba(black, 0.87),
-    100: rgba(black, 0.87),
-    200: rgba(black, 0.87),
-    300: white,
-    400: white,
-    500: white,
-    600: white,
-    700: white,
-    800: white,
-    900: white,
-    A100: rgba(black, 0.87),
-    A200: rgba(black, 0.87),
-    A400: white,
-    A700: white,
-  )
-);
+// Use built-in palettes with custom configuration
+$my-primary: mat.m2-define-palette(mat.$m2-indigo-palette, 500, 300, 700);
+$my-accent: mat.m2-define-palette(mat.$m2-green-palette, 500, 300, 700);
+$my-warn: mat.m2-define-palette(mat.$m2-red-palette);
 
-$custom-accent: (
-  50: #e0f7f4,
-  100: #b3ebe3,
-  200: #80ded1,
-  300: #4dd1be,
-  400: #26c7b0,
-  500: #10b981,
-  600: #0ea472,
-  700: #0c8f61,
-  800: #097a50,
-  900: #055c31,
-  A100: #b3ebe3,
-  A200: #80ded1,
-  A400: #26c7b0,
-  A700: #0c8f61,
-  contrast: (
-    50: rgba(black, 0.87),
-    100: rgba(black, 0.87),
-    200: rgba(black, 0.87),
-    300: rgba(black, 0.87),
-    400: white,
-    500: white,
-    600: white,
-    700: white,
-    800: white,
-    900: white,
-    A100: rgba(black, 0.87),
-    A200: rgba(black, 0.87),
-    A400: white,
-    A700: white,
-  )
-);
-
-// Create the theme object
-$my-primary: mat.define-palette($custom-primary, 500);
-$my-accent: mat.define-palette($custom-accent, 500);
-$my-warn: mat.define-palette(mat.$red-palette);
-
-$my-theme: mat.define-light-theme((
+// Create the theme
+$my-theme: mat.m2-define-light-theme((
   color: (
     primary: $my-primary,
     accent: $my-accent,
     warn: $my-warn,
   ),
-  typography: mat.define-typography-config(
+  typography: mat.m2-define-typography-config(
     $font-family: 'Inter, Roboto, "Helvetica Neue", sans-serif',
   ),
   density: 0,
 ));
 
-// Include theme styles for core and each component
+// Include theme styles for all components
 @include mat.all-component-themes($my-theme);
 
 // Custom Material overrides
